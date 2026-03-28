@@ -24,7 +24,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-            <a href="{{ url_for('login') }}" class="btn-secondary">Sign in to app</a>
+            <a href="#" class="btn-secondary open-modal">See how it works</a>
         </div>
     </div>
     <div class="hero-visual">
@@ -108,4 +108,68 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<!-- Video Modal -->
+<div id="video-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" tabindex="-1">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+        <div class="modal-video">
+            <iframe
+                src=""
+                title="Demo video"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    var modal = document.getElementById('video-modal');
+    var openBtn = document.querySelector('.open-modal');
+    var closeBtn = modal ? modal.querySelector('.modal-close') : null;
+    var iframe = modal ? modal.querySelector('iframe') : null;
+
+    if (!openBtn || !modal || !closeBtn || !iframe) return;
+
+    function openModal() {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        iframe.src = 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1';
+        closeBtn.focus();
+    }
+
+    function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        iframe.src = '';
+    }
+
+    openBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        openModal();
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal || e.target.classList.contains('modal-backdrop')) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+            closeModal();
+        }
+    });
+})();
+</script>
 {% endblock %}
