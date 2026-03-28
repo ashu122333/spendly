@@ -1,8 +1,0 @@
-{
-  "env": {
-    "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
-    "ANTHROPIC_AUTH_TOKEN": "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",
-    "ANTHROPIC_API_KEY": "",
-    "ANTHROPIC_MODEL":"qwen/qwen3.5-flash-02-23"
-  }
-}
